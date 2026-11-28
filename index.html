@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>布丁巧克力 · 个人主页</title>
+<style>
+  :root{
+    --paper:#f5f2ec;
+    --ink:#141414;
+    --muted:#77726a;
+    --line:#d8d1c4;
+    --accent:#e8452c;
+    --mono:"SF Mono","JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+
+  .wrap{position:relative;z-index:2;width:min(100% - 48px,980px);margin:0 auto}
+
+  /* 顶栏 */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  }
+  header .brand{font-weight:600;color:var(--ink)}
+  header nav{display:flex;gap:22px}
+  header a{color:var(--muted);text-decoration:none;transition:color .2s}
+  header a:hover{color:var(--accent)}
+
+  /* Hero */
+  .hero{padding:clamp(30px,5vw,58px) 0 clamp(18px,2.4vw,26px)}
+  .meta{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:clamp(20px,3vw,32px);
+  }
+  .meta b{color:var(--ink);font-weight:600}
+  .name{font-size:clamp(44px,11vw,116px);line-height:.92;font-weight:800;letter-spacing:-.035em}
+  .name span{display:block}
+  .name em{font-style:normal;color:var(--accent)}
+  .tag{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    font-family:var(--mono);margin-top:20px;
+  }
+  .tag i{width:26px;height:1px;background:var(--accent);display:inline-block}
+
+  /* 联系网格 */
+  .grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:clamp(26px,4vw,44px)}
+  .cell{
+    padding:15px 4px;border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;gap:14px;cursor:pointer;
+    position:relative;overflow:hidden;transition:padding .25s ease;
+  }
+  .cell:nth-child(odd){padding-right:26px}
+  .cell:nth-child(even){padding-left:26px;border-left:1px solid var(--line)}
+  .cell:hover{padding-left:10px}
+  .cell:nth-child(even):hover{padding-left:34px}
+  .cell::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);
+    transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease;
+  }
+  .cell:hover::before{transform:scaleY(1)}
+  .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);min-width:46px;flex:none}
+  .v{font-family:var(--mono);font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 区块 */
+  section{padding:clamp(36px,5vw,58px) 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(22px,3vw,34px)}
+  .sec-num{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--accent)}
+  .sec-title{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.01em}
+  .sec-en{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  /* 关于 */
+  .about{display:grid;grid-template-columns:180px 1fr;gap:clamp(20px,3vw,48px)}
+  .about-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+  .about p{font-size:clamp(15px,1.7vw,17px);line-height:1.95;color:#2a2a2a;margin-bottom:14px;max-width:56ch}
+  .about p:last-child{margin-bottom:0}
+  .about strong{font-weight:700;border-bottom:2px solid rgba(232,69,44,.35)}
+
+  /* 项目 */
+  .projects{display:grid;border-top:1px solid var(--line)}
+  .proj{
+    display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:start;
+    padding:26px 0;border-bottom:1px solid var(--line);
+    text-decoration:none;color:inherit;position:relative;transition:padding .3s ease;
+  }
+  .proj:hover{padding-left:10px}
+  .proj::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);
+    transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease;
+  }
+  .proj:hover::before{transform:scaleY(1)}
+  .proj-idx{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:6px;letter-spacing:.12em}
+  .proj h3{font-size:clamp(18px,2.2vw,22px);font-weight:700;letter-spacing:-.01em}
+  .proj .desc{font-size:14px;color:var(--muted);line-height:1.75;margin-top:8px;max-width:52ch}
+  .proj .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .proj .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:4px 9px;border:1px solid var(--line);color:var(--muted)}
+  .proj .go{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:6px;transition:.25s;white-space:nowrap}
+  .proj:hover .go{color:var(--accent);transform:translateX(4px)}
+
+  /* CTA */
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:14px 22px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+    cursor:pointer;transition:.22s;text-decoration:none;display:inline-block;
+  }
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+
+  /* 页脚 */
+  footer{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    padding:30px 0 46px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.06em;padding:11px 18px;opacity:0;pointer-events:none;transition:.28s;z-index:9;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .cell:nth-child(even){padding-left:0;border-left:0}
+    .cell:nth-child(even):hover{padding-left:10px}
+    .about{grid-template-columns:1fr;gap:14px}
+    .proj{grid-template-columns:34px 1fr;gap:14px}
+    .proj .go{grid-column:2;padding-top:12px}
+    header nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <span class="brand">布丁巧克力</span>
+    <nav>
+      <a href="#about">关于</a>
+      <a href="#work">项目</a>
+      <a href="#contact">联系</a>
+      <a href="https://github.com/Samuel-ysr" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="meta">
+      <span>Digital Card</span>
+      <span><b>Available</b> for collab</span>
+    </div>
+    <h1 class="name"><span>布丁</span><span>巧克力<em>.</em></span></h1>
+    <div class="tag"><i></i> Bilibili Creator · Photography · Code</div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">关于我</span>
+      <span class="sec-en">About</span>
+    </div>
+    <div class="about">
+      <div class="about-label">Who I am</div>
+      <div>
+        <p>我是<strong>布丁巧克力</strong>，在 B 站做内容，也写代码。喜欢把复杂的东西拆开，再用简单的方式讲清楚。</p>
+        <p>平时摄影、剪片、做点小工具。对排版和交互比较较真，觉得一个界面该有的东西不多，但不能少。</p>
+        <p>现在主要是自己折腾项目，也接一些合作。有想法可以随时找我聊聊。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">做过的东西</span>
+      <span class="sec-en">Selected Work</span>
+    </div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">联系我</span>
+      <span class="sec-en">Get in touch</span>
+    </div>
+    <div class="cta">
+      <button class="btn solid" id="save">保存联系人</button>
+      <button class="btn" id="copyAll">复制全部信息</button>
+      <a class="btn" href="https://github.com/Samuel-ysr" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="btn" href="https://bili2233.cn/VLW02PE" target="_blank" rel="noreferrer">B 站 ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span><span class="dot"></span>布丁巧克力</span>
+    <span>
+      <a href="https://github.com/Samuel-ysr" target="_blank" rel="noreferrer">GitHub</a> ·
+      <a href="https://bili2233.cn/VLW02PE" target="_blank" rel="noreferrer">Bilibili</a>
+    </span>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ================= 改这里 ================= */
+const SITE = {
+  name:   "布丁巧克力",
+  phone:  "18674034666",
+  qq:     "3511392805",
+  email:  "3511392805@qq.com",
+  bili:   "https://bili2233.cn/VLW02PE",
+  github: "https://github.com/Samuel-ysr",
+  projects: [
+    {
+      name: "个人主页",
+      desc: "你现在看到的这个页面。单文件 HTML，无框架无依赖，纸感排版 + 细线网格。",
+      tags: ["HTML", "CSS", "Vanilla JS"],
+      link: "https://github.com/Samuel-ysr/Samuel-ysr"
+    },
+    {
+      name: "项目二",
+      desc: "一句话说清它解决什么问题、你做了什么。换成你真实做过的项目。",
+      tags: ["Python", "工具"],
+      link: "https://github.com/Samuel-ysr?tab=repositories"
+    },
+    {
+      name: "项目三",
+      desc: "同上。没有第三个就删掉这条，两条也够。",
+      tags: ["视频", "剪辑"],
+      link: "https://bili2233.cn/VLW02PE"
+    }
+  ]
+};
+/* ========================================= */
+
+const $ = (id) => document.getElementById(id);
+
+const ITEMS = [
+  { k: "TEL",  v: SITE.phone },
+  { k: "QQ",   v: SITE.qq },
+  { k: "MAIL", v: SITE.email },
+  { k: "BILI", v: "bili2233.cn/VLW02PE" }
+];
+const grid = $("grid");
+ITEMS.forEach((it) => {
+  const el = document.createElement("div");
+  el.className = "cell";
+  el.innerHTML = `<span class="k">${it.k}</span><span class="v">${it.v}</span>`;
+  el.addEventListener("click", () => copy(it.v));
+  grid.appendChild(el);
+});
+
+const projs = $("projects");
+SITE.projects.forEach((p, i) => {
+  const a = document.createElement("a");
+  a.className = "proj";
+  a.href = p.link;
+  a.target = "_blank";
+  a.rel = "noreferrer";
+  a.innerHTML = `
+    <span class="proj-idx">${String(i + 1).padStart(2, "0")}</span>
+    <span>
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <span class="tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</span>
+    </span>
+    <span class="go">查看 ↗</span>`;
+  projs.appendChild(a);
+});
+
+function copy(text){
+  const done = () => toast("已复制 · " + text);
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else fallback(text, done);
+}
+function fallback(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){ toast("复制失败"); }
+  document.body.removeChild(ta);
+}
+let tm;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(tm); tm = setTimeout(() => el.classList.remove("on"), 1600);
+}
+
+$("copyAll").addEventListener("click", () => {
+  copy([SITE.name, "电话 " + SITE.phone, "QQ " + SITE.qq,
+        "邮箱 " + SITE.email, SITE.bili].join("\n"));
+});
+
+$("save").addEventListener("click", () => {
+  const vcf = ["BEGIN:VCARD","VERSION:3.0",
+    "FN:" + SITE.name,
+    "TEL;TYPE=CELL:" + SITE.phone,
+    "EMAIL:" + SITE.email,
+    "URL:" + SITE.bili,
+    "END:VCARD"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([vcf], {type:"text/vcard;charset=utf-8"}));
+  a.download = SITE.name + ".vcf";
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("联系人已保存");
+});
+
+const obs = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (e.isIntersecting){
+      e.target.style.opacity = "1";
+      e.target.style.transform = "none";
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll("section").forEach((s) => {
+    s.style.opacity = "0";
+    s.style.transform = "translateY(14px)";
+    s.style.transition = "opacity .7s ease, transform .7s ease";
+    obs.observe(s);
+  });
+}
+</script>
+</body>
+</html>

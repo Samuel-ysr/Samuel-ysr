@@ -25,7 +25,7 @@
 | | |
 |---|---|
 | QQ | `3511392805` |
-| 邮箱 | [3511392805@qq.com](mailto:3511392805@qq.com) |
+| 邮箱 | [pudingchocolate666@gmail.com](mailto:pudingchocolate666@gmail.com) |
 | 电话 | 186 7403 4666 |
 | B 站 | [bili2233.cn/VLW02PE](https://bili2233.cn/VLW02PE) |
 
@@ -56,7 +56,7 @@
 <div align="center">
 
 [![Bilibili](https://img.shields.io/badge/-哔哩哔哩-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://bili2233.cn/VLW02PE)
-[![Email](https://img.shields.io/badge/-3511392805%40qq.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:3511392805@qq.com)
+[![Email](https://img.shields.io/badge/-pudingchocolate666%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:pudingchocolate666@gmail.com)
 
 <sub>© 布丁巧克力</sub>
 
